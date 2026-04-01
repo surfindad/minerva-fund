@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Minerva Fund — Evolution Accelerator</title>
+<style>
+:root {
+  --bg:     #000000;
+  --panel:  #0D0D0D;
+  --card:   #111111;
+  --border: #1E1E1E;
+  --mid:    #2A2A2A;
+  --copper: #C87530;
+  --teal:   #2AACBF;
+  --sand:   #F0DDBA;
+  --green:  #4E9160;
+  --red:    #C0532A;
+  --gold:   #F59E0B;
+  --mgray:  #A09278;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Georgia', serif; background: var(--bg); color: var(--sand); min-height: 100vh; }
+a { color: var(--teal); text-decoration: none; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(0,0,0,0.97); border-bottom: 2px solid var(--copper);
+  padding: 0 40px; display: flex; align-items: center; justify-content: space-between;
+  height: 64px; backdrop-filter: blur(10px); gap: 20px;
+}
+.nav-brand { flex-shrink: 0; }
+.nav-brand-top { font-size: 12px; color: var(--copper); font-family: Arial, sans-serif; font-weight: 700; letter-spacing: 3px; }
+.nav-brand-sub { font-size: 9px; color: var(--mgray); font-family: Arial, sans-serif; letter-spacing: 2px; margin-top: 2px; }
+.nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav-tab {
+  padding: 8px 16px; font-size: 12px; font-family: Arial, sans-serif;
+  font-weight: 600; letter-spacing: 0.5px; color: var(--mgray);
+  background: transparent; border: none; cursor: pointer;
+  border-radius: 6px; transition: all 0.2s; white-space: nowrap;
+}
+.nav-tab:hover { color: var(--sand); background: rgba(255,255,255,0.04); }
+.nav-tab.active { color: var(--copper); background: rgba(200,117,48,0.1); }
+.nav-cta {
+  flex-shrink: 0; background: var(--copper); color: #000;
+  font-family: Arial, sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.5px; padding: 9px 22px; border-radius: 5px;
+  border: none; cursor: pointer; transition: opacity 0.2s; white-space: nowrap;
+}
+.nav-cta:hover { opacity: 0.82; }
+
+/* ── PAGES ── */
+.page { display: none; animation: fadeIn 0.25s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SHARED SECTION STYLES ── */
+.section { padding: 80px 48px; }
+.section-inner { max-width: 1040px; margin: 0 auto; }
+.eyebrow { font-family: Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 3px; color: var(--copper); margin-bottom: 14px; }
+.eyebrow.teal { color: var(--teal); }
+.section-h { font-size: clamp(26px, 4vw, 44px); color: var(--sand); margin-bottom: 18px; line-height: 1.2; }
+.section-h em { color: var(--copper); font-style: normal; }
+.section-p { font-size: 16px; color: var(--mgray); font-family: Arial, sans-serif; line-height: 1.75; max-width: 660px; margin-bottom: 48px; }
+.panel-bg { background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.copper-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(200,117,48,0.35), transparent); }
+
+/* ── HOME PAGE ── */
+.hero {
+  min-height: calc(100vh - 64px);
+  background: radial-gradient(ellipse at 25% 50%, #130C03 0%, #000 60%);
+  display: flex; align-items: center; padding: 80px 48px;
+}
+.hero-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; width: 100%; }
+.hero-eyebrow {
+  display: inline-block;
+  background: rgba(200,117,48,0.1); border: 1px solid rgba(200,117,48,0.25);
+  color: var(--copper); font-family: Arial, sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 3px;
+  padding: 5px 16px; border-radius: 20px; margin-bottom: 28px;
+}
+.hero h1 { font-size: clamp(30px, 5vw, 56px); line-height: 1.1; color: var(--sand); margin-bottom: 22px; }
+.hero-sub { font-size: 17px; color: var(--mgray); font-family: Arial, sans-serif; line-height: 1.7; margin-bottom: 36px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--copper); color: #000; font-family: Arial, sans-serif;
+  font-size: 14px; font-weight: 700; padding: 15px 32px; border-radius: 6px;
+  border: none; cursor: pointer; transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.84; }
+.btn-ghost {
+  background: transparent; border: 1px solid #2A2A2A; color: var(--sand);
+  font-family: Arial, sans-serif; font-size: 14px; padding: 15px 32px;
+  border-radius: 6px; cursor: pointer; transition: border-color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--mgray); }
+.hero-panel {
+  background: linear-gradient(145deg, #0F0900, #000D0F);
+  border: 1px solid var(--border); border-radius: 16px; padding: 36px;
+}
+.hero-panel-label { font-size: 10px; color: var(--copper); font-family: Arial, sans-serif; font-weight: 700; letter-spacing: 2px; margin-bottom: 24px; }
+.hero-kpi { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 28px; }
+.kpi { text-align: center; flex: 1; }
+.kpi .k-num { font-size: 28px; font-weight: 700; color: var(--copper); display: block; }
+.kpi .k-lbl { font-size: 9px; color: var(--mgray); font-family: Arial, sans-serif; letter-spacing: 1px; }
+.hero-divider { height: 1px; background: var(--border); margin-bottom: 22px; }
+.hd-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.hd-row:last-child { border-bottom: none; }
+.hd-key { font-size: 11px; color: var(--mgray); font-family: Arial, sans-serif; }
+.hd-val { font-size: 13px; color: var(--sand); font-family: Arial, sans-serif; font-weight: 600; }
+.hd-val.copper { color: var(--copper); }
+.open-badge {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 20px;
+  background: rgba(78,145,96,0.1); border: 1px solid rgba(78,145,96,0.3);
+  color: var(--green); font-family: Arial, sans-serif; font-size: 11px;
+  padding: 6px 14px; border-radius: 20px;
+}
+.open-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.home-nav-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 64px; max-width: 1040px; margin-left: auto; margin-right: auto; }
+.home-nav-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 22px; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  text-align: center;
+}
+.home-nav-card:hover { border-color: var(--copper); background: rgba(200,117,48,0.04); }
+.home-nav-card .hnc-icon { font-size: 24px; margin-bottom: 10px; }
+.home-nav-card .hnc-label { font-size: 13px; color: var(--sand); font-family: Arial, sans-serif; font-weight: 700; margin-bottom: 4px; }
+.home-nav-card .hnc-sub { font-size: 11px; color: var(--mgray); font-family: Arial, sans-serif; }
+
+/* ── WHY AGENTS PAGE ── */
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+.why-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 32px; transition: border-color 0.2s;
+}
+.why-card:hover { border-color: rgba(200,117,48,0.4); }
+.why-icon { font-size: 26px; margin-bottom: 16px; }
+.why-card h3 { font-size: 16px; color: var(--sand); font-family: Arial, sans-serif; font-weight: 700; margin-bottom: 10px; }
+.why-card p { font-size: 14px; color: var(--mgray); font-family: Arial, sans-serif; line-height: 1.65; }
+
+/* ── WHY VC PAGE ── */
+.compare-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; overflow-x: auto; }
+.compare-header { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; background: #0A0A0A; border-bottom: 1px solid var(--border); min-width: 700px; }
+.compare-header-cell { padding: 16px 18px; font-family: Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; border-right: 1px solid var(--border); }
+.compare-header-cell:last-child { border-right: none; }
+.compare-header-cell.vc-head { color: var(--copper); }
+.compare-header-cell.re-head, .compare-header-cell.st-head { color: var(--mgray); }
+.compare-header-cell.label-head { color: #555; }
+.compare-row { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; border-bottom: 1px solid var(--border); min-width: 700px; }
+.compare-row:last-child { border-bottom: none; }
+.compare-cell { padding: 18px 18px; font-family: Arial, sans-serif; font-size: 13px; line-height: 1.55; border-right: 1px solid var(--border); }
+.compare-cell:last-child { border-right: none; }
+.compare-cell.label-cell { color: var(--sand); font-weight: 700; font-size: 12px; display: flex; align-items: center; }
+.compare-cell.vc-cell { color: var(--sand); background: rgba(200,117,48,0.04); }
+.compare-cell.re-cell, .compare-cell.st-cell { color: var(--mgray); }
+.pill { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; padding: 3px 9px; border-radius: 10px; margin-bottom: 5px; }
+.pill-green { background: rgba(78,145,96,0.15); color: var(--green); border: 1px solid rgba(78,145,96,0.3); }
+.pill-gold  { background: rgba(245,158,11,0.12); color: var(--gold);  border: 1px solid rgba(245,158,11,0.25); }
+.pill-red   { background: rgba(192,83,42,0.12);  color: var(--red);   border: 1px solid rgba(192,83,42,0.25); }
+.vc-callouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 40px; }
+.vc-callout { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--copper); border-radius: 8px; padding: 22px 24px; }
+.vc-callout h4 { font-size: 14px; color: var(--sand); font-family: Arial, sans-serif; font-weight: 700; margin-bottom: 8px; }
+.vc-callout p { font-size: 13px; color: var(--mgray); font-family: Arial, sans-serif; line-height: 1.65; }
+.vc-callout p strong { color: var(--copper); }
+
+/* ── THE FUND PAGE ── */
+.fund-two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: start; margin-bottom: 60px; }
+.fund-text p { font-size: 16px; color: var(--mgray); font-family: Arial, sans-serif; line-height: 1.8; margin-bottom: 18px; }
+.fund-text p strong { color: var(--sand); }
+.fund-text p em { color: var(--copper); font-style: normal; }
+.fund-snapshot { background: linear-gradient(135deg, #130C03, #000D0F); border: 1px solid var(--border); border-radius: 14px; padding: 36px; }
+.snapshot-label { font-size: 10px; color: var(--teal); font-family: Arial, sans-serif; font-weight: 700; letter-spacing: 2px; margin-bottom: 22px; }
+.snap-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--border); gap: 16px; }
+.snap-row:last-child { border-bottom: none; }
+.snap-key { font-size: 11px; color: var(--mgray); font-family: Arial, sans-serif; letter-spacing: 0.5px; }
+.snap-val { font-size: 15px; color: var(--sand); font-family: Arial, sans-serif; font-weight: 700; text-align: right; }
+.snap-val em { color: var(--copper); font-style: normal; }
+.mission-box { background: linear-gradient(135deg, #130C03, #000D0F); border: 1px solid var(--border); border-radius: 14px; padding: 36px; margin-bottom: 40px; }
+.mission-label { font-size: 10px; color: var(--teal); font-family: Arial, sans-serif; font-weight: 700; letter-spacing: 2px; margin-bottom: 18px; }
+.mission-quote { font-size: 20px; color: var(--sand); line-height: 1.5; font-style: italic; margin-bottom: 24px; }
+.mission-quote em { color: var(--copper); font-style: normal; }
+.pillars { display: flex; flex-direction: column; gap: 12px; }
+.pillar { display: flex; gap: 12px; align-items: flex-start; }
+.pillar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--copper); flex-shrink: 0; margin-top: 7px; }
+.pillar p { font-size: 14px; color: var(--mgray); font-family: Arial, sans-serif; line-height: 1.6; }
+.pillar p strong { color: var(--sand); }
+.portfolio-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
+.p-stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px 20px; text-align: center; }
+.p-stat .ps-num { font-size: 34px; font-weight: 700; color: var(--copper); display: block; }
+.p-stat .ps-lbl { font-size: 11px; color: var(--mgray); font-family: Arial, sans-serif; margin-top: 4px; }
+.steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.step-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px; }
+.step-n {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(200,117,48,0.12); border: 1px solid rgba(200,117,48,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--copper);
+  font-family: Arial, sans-serif; margin-bottom: 14px;
+}
+.step-card h3 { font-size: 14px; color: var(--sand); font-family: Arial, sans-serif; margin-bottom: 8px; }
+.step-card p { font-size: 13px; color: var(--mgray); font-family: Arial, sans-serif; line-height: 1.6; }
+.leads-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+.lead-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px; transition: border-color 0.2s; }
+.lead-card:hover { border-color: var(--copper); }
+.lead-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--copper), #8B4513);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; color: #000; font-family: Arial, sans-serif; margin-bottom: 14px;
+}
+.lead-name { font-size: 15px; color: var(--sand); font-family: Arial, sans-serif; font-weight: 700; margin-bottom: 4px; }
+.lead-badge {
+  display: inline-block; background: rgba(200,117,48,0.1); border: 1px solid rgba(200,117,48,0.25);
+  color: var(--copper); font-family: Arial, sans-serif; font-size: 9px; font-weight: 700;
+  letter-spacing: 1px; padding: 3px 9px; border-radius: 10px; margin-bottom: 12px;
+}
+.lead-detail { font-size: 13px; color: var(--mgray); font-family: Arial, sans-serif; line-height: 1.6; }
+.lead-commit { font-size: 12px; color: var(--green); font-family: Arial, sans-serif; font-weight: 600; margin-top: 10px; }
+
+/* ── TERMS PAGE ── */
+.terms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.term-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+.t-label { font-size: 10px; color: var(--copper); font-family: Arial, sans-serif; font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+.t-val { font-size: 20px; color: var(--sand); font-weight: 700; margin-bottom: 6px; }
+.t-note { font-size: 12px; color: var(--mgray); font-family: Arial, sans-serif; line-height: 1.5; }
+.fee-banner { background: rgba(200,117,48,0.06); border: 1px solid rgba(200,117,48,0.2); border-radius: 10px; padding: 20px 28px; font-family: Arial, sans-serif; font-size: 14px; color: var(--mgray); }
+.fee-banner strong { color: var(--copper); }
+
+/* ── FAQ PAGE ── */
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.faq-q { padding: 20px 24px; cursor: pointer; font-size: 15px; color: var(--sand); font-family: Arial, sans-serif; display: flex; justify-content: space-between; align-items: center; gap: 16px; transition: color 0.2s; }
+.faq-q:hover { color: var(--copper); }
+.faq-arrow { color: var(--mgray); font-size: 16px; transition: transform 0.25s; flex-shrink: 0; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-a { max-height: 0; overflow: hidden; padding: 0 24px; font-size: 14px; color: var(--mgray); font-family: Arial, sans-serif; line-height: 1.75; transition: max-height 0.3s ease, padding 0.3s ease; }
+.faq-item.open .faq-a { max-height: 320px; padding: 0 24px 22px; }
+
+/* ── APPLY PAGE ── */
+.apply-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start; }
+.apply-left p { font-size: 15px; color: var(--mgray); font-family: Arial, sans-serif; line-height: 1.8; margin-bottom: 18px; }
+.apply-left p strong { color: var(--sand); }
+.urgency-badge {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
+  background: rgba(42,172,191,0.08); border: 1px solid rgba(42,172,191,0.25);
+  color: var(--teal); font-family: Arial, sans-serif; font-size: 12px; padding: 7px 16px; border-radius: 20px;
+}
+.form-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; }
+.form-box h3 { font-size: 20px; color: var(--sand); font-family: Arial, sans-serif; margin-bottom: 6px; }
+.form-box .fsub { font-size: 13px; color: var(--mgray); font-family: Arial, sans-serif; margin-bottom: 28px; }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 10px; color: var(--copper); font-family: Arial, sans-serif; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 7px; }
+.field input, .field select, .field textarea {
+  width: 100%; background: #080808; border: 1px solid #222;
+  color: var(--sand); font-family: Arial, sans-serif; font-size: 14px;
+  padding: 13px 15px; border-radius: 7px; outline: none; transition: border-color 0.2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--copper); }
+.field select option { background: #111; }
+.field textarea { resize: vertical; min-height: 90px; }
+.field input::placeholder, .field textarea::placeholder { color: #383838; }
+.submit-btn { width: 100%; background: var(--copper); color: #000; border: none; font-family: Arial, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.5px; padding: 16px; border-radius: 7px; cursor: pointer; transition: opacity 0.2s; margin-top: 8px; }
+.submit-btn:hover { opacity: 0.84; }
+.form-note { font-size: 11px; color: #555; font-family: Arial, sans-serif; margin-top: 12px; text-align: center; }
+#success-msg { display: none; background: rgba(78,145,96,0.08); border: 1px solid var(--green); border-radius: 10px; padding: 22px; text-align: center; color: var(--green); font-family: Arial, sans-serif; font-size: 15px; margin-top: 16px; }
+
+/* ── FOOTER ── */
+footer { background: var(--panel); border-top: 1px solid var(--border); padding: 40px 48px; text-align: center; }
+.footer-ea { font-size: 13px; color: var(--copper); font-weight: 700; font-family: Arial, sans-serif; letter-spacing: 3px; margin-bottom: 6px; }
+.footer-sub { font-size: 12px; color: var(--mgray); font-family: Arial, sans-serif; margin-bottom: 6px; }
+.footer-url { font-size: 12px; color: var(--teal); font-family: Arial, sans-serif; margin-bottom: 20px; }
+.footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+.footer-links a { font-size: 12px; color: var(--mgray); font-family: Arial, sans-serif; cursor: pointer; }
+.footer-links a:hover { color: var(--sand); }
+.footer-legal { font-size: 11px; color: #3A3A3A; font-family: Arial, sans-serif; max-width: 720px; margin: 0 auto; line-height: 1.65; }
+
+@media (max-width: 800px) {
+  nav { padding: 0 16px; }
+  .nav-tabs { display: none; }
+  .section { padding: 56px 20px; }
+  .hero { padding: 60px 20px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .fund-two-col { grid-template-columns: 1fr; }
+  .steps-row { grid-template-columns: 1fr 1fr; }
+  .apply-wrap { grid-template-columns: 1fr; }
+  .form-box { padding: 28px 20px; }
+  footer { padding: 36px 20px; }
+  .portfolio-stats { grid-template-columns: 1fr 1fr; }
+  .compare-header, .compare-row { grid-template-columns: 1.2fr 0.9fr 0.9fr 0.9fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-brand-top">EVOLUTION ACCELERATOR</div>
+    <div class="nav-brand-sub">THE MINERVA FUND</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Home</button>
+    <button class="nav-tab" onclick="showPage('why')">Why Agents</button>
+    <button class="nav-tab" onclick="showPage('whyvc')">Why VC</button>
+    <button class="nav-tab" onclick="showPage('fund')">The Fund</button>
+    <button class="nav-tab" onclick="showPage('terms')">Terms</button>
+    <button class="nav-tab" onclick="showPage('faq')">FAQ</button>
+  </div>
+  <button class="nav-cta" onclick="showPage('apply')">Invest Now</button>
+</nav>
+
+<!-- ══════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">PRIVATE CAPITAL · PHOENIX, AZ</div>
+        <h1>We invest in founders<br>the world <em style="color:var(--copper);font-style:normal">keeps overlooking.</em></h1>
+        <p class="hero-sub">Evolution Accelerator backs women- and minority-led companies building real businesses. 40+ portfolio companies. A proven team — and a fund now open to you.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('apply')">Express My Interest</button>
+          <button class="btn-ghost" onclick="showPage('fund')">About the Fund</button>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-panel-label">MINERVA FUND · SNAPSHOT</div>
+        <div class="hero-kpi">
+          <div class="kpi"><span class="k-num">40+</span><span class="k-lbl">COMPANIES</span></div>
+          <div class="kpi"><span class="k-num">$10K</span><span class="k-lbl">MIN / QTR</span></div>
+          <div class="kpi"><span class="k-num">20%</span><span class="k-lbl">CARRY</span></div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hd-row"><span class="hd-key">Deal size per company</span><span class="hd-val copper">$25K – $150K</span></div>
+        <div class="hd-row"><span class="hd-key">Structure</span><span class="hd-val">Blind pool</span></div>
+        <div class="hd-row"><span class="hd-key">Management fee</span><span class="hd-val">2% / year</span></div>
+        <div class="hd-row"><span class="hd-key">Lock-in after minimum</span><span class="hd-val">None</span></div>
+        <div class="hd-row"><span class="hd-key">Focus</span><span class="hd-val">Women &amp; minority founders</span></div>
+        <div class="open-badge"><span class="open-dot"></span> Subscriptions open April 1, 2026</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding: 0 48px 64px; background: var(--panel); border-top: 1px solid var(--border);">
+    <div class="home-nav-cards" style="padding-top: 48px;">
+      <div class="home-nav-card" onclick="showPage('why')">
+        <div class="hnc-icon">🏠</div>
+        <div class="hnc-label">Why Real Estate Agents?</div>
+        <div class="hnc-sub">How VC fits your career</div>
+      </div>
+      <div class="home-nav-card" onclick="showPage('whyvc')">
+        <div class="hnc-icon">📊</div>
+        <div class="hnc-label">Why Venture Capital?</div>
+        <div class="hnc-sub">VC vs. RE vs. stocks</div>
+      </div>
+      <div class="home-nav-card" onclick="showPage('fund')">
+        <div class="hnc-icon">⬡</div>
+        <div class="hnc-label">The Fund</div>
+        <div class="hnc-sub">About EA &amp; who's already in</div>
+      </div>
+      <div class="home-nav-card" onclick="showPage('terms')">
+        <div class="hnc-icon">📋</div>
+        <div class="hnc-label">Fund Terms</div>
+        <div class="hnc-sub">Fees, minimums, structure</div>
+      </div>
+      <div class="home-nav-card" onclick="showPage('faq')">
+        <div class="hnc-icon">💬</div>
+        <div class="hnc-label">FAQ</div>
+        <div class="hnc-sub">Common questions answered</div>
+      </div>
+      <div class="home-nav-card" onclick="showPage('apply')" style="border-color: rgba(200,117,48,0.3); background: rgba(200,117,48,0.04);">
+        <div class="hnc-icon">✦</div>
+        <div class="hnc-label" style="color: var(--copper);">Express Interest</div>
+        <div class="hnc-sub">60 seconds, no commitment</div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-ea">EVOLUTION ACCELERATOR</div>
+    <div class="footer-sub">Private Capital · Early-Stage Venture · Phoenix, AZ</div>
+    <div class="footer-url">evolutionaccelerator.co</div>
+    <p class="footer-legal">This page is for informational purposes only and does not constitute an offer to sell or solicitation to buy securities. Investment in private funds involves substantial risk, including possible loss of the entire investment. Available to accredited investors only. Please consult your financial advisor before investing.</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: WHY AGENTS
+══════════════════════════════════════ -->
+<div id="page-why" class="page">
+  <div class="section">
+    <div class="section-inner">
+      <p class="eyebrow">WHY REAL ESTATE PROFESSIONALS</p>
+      <h2 class="section-h">Commission income is powerful — but fragile.</h2>
+      <p class="section-p">Top agents earn well when markets are hot. But markets slow, deals fall through, and the next closing is never guaranteed. The smartest agents in the room are already building a second engine.</p>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">📉</div>
+          <h3>Markets Don't Stay Hot Forever</h3>
+          <p>Interest rate shifts, inventory crunches, and economic cycles hit real estate hard. A venture capital position keeps your wealth growing even when transaction volume dries up.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🔁</div>
+          <h3>You Already Think Like an Investor</h3>
+          <p>Pricing a home, reading a market, assessing a neighborhood — those instincts translate directly to evaluating early-stage businesses. You're more prepared for this than you think.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🌱</div>
+          <h3>Invest in What You Believe In</h3>
+          <p>The Minerva Fund backs women- and minority-led companies — founders who are often overlooked by traditional capital. This is impact investing that also aims to return serious upside.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🔓</div>
+          <h3>Access That Usually Isn't Available</h3>
+          <p>Early-stage VC is normally institutional-only. The Minerva Fund opens that door for accredited individuals — a real entry point, not a token gesture designed to keep people out.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">⏱️</div>
+          <h3>No Extra Time Required</h3>
+          <p>Quarterly commitments, no lock-in after the minimum, and a professional team handling all diligence and deployment. You stay focused on your listings and clients.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📊</div>
+          <h3>A Portfolio, Not a Single Bet</h3>
+          <p>40+ companies across multiple industries. You're not betting on one startup — you're building a diversified slice of the early-stage economy from day one.</p>
+        </div>
+      </div>
+      <div style="margin-top: 48px; text-align: center;">
+        <button class="btn-primary" onclick="showPage('whyvc')">See How VC Compares →</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-ea">EVOLUTION ACCELERATOR</div>
+    <div class="footer-sub">Private Capital · Early-Stage Venture · Phoenix, AZ</div>
+    <div class="footer-url">evolutionaccelerator.co</div>
+    <p class="footer-legal">This page is for informational purposes only. Investment in private funds involves substantial risk, including possible loss of the entire investment. Available to accredited investors only.</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: WHY VC
+══════════════════════════════════════ -->
+<div id="page-whyvc" class="page">
+  <div class="section">
+    <div class="section-inner">
+      <p class="eyebrow">WHY VENTURE CAPITAL</p>
+      <h2 class="section-h">VC vs. reinvesting in real estate vs. the stock market.</h2>
+      <p class="section-p">Most successful real estate professionals have three choices for their next dollar: buy more property, park it in a brokerage account, or find a third engine. Here's how those choices actually compare.</p>
+
+      <div class="compare-wrap">
+        <div class="compare-header">
+          <div class="compare-header-cell label-head">FACTOR</div>
+          <div class="compare-header-cell vc-head">⬡ VENTURE CAPITAL</div>
+          <div class="compare-header-cell re-head">RE-INVESTMENT</div>
+          <div class="compare-header-cell st-head">STOCKS / ETFs</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell label-cell">Return Potential</div>
+          <div class="compare-cell vc-cell"><span class="pill pill-green">HIGHEST</span><br>Early-stage companies can return 10x–100x on a single exit. One winner can offset multiple losses and still generate outsized returns.</div>
+          <div class="compare-cell re-cell"><span class="pill pill-gold">MODERATE</span><br>Steady appreciation and rental income, but unlikely to see 10x on a property. Most RE returns are 6–12% annually in good markets.</div>
+          <div class="compare-cell st-cell"><span class="pill pill-gold">MODERATE</span><br>Historical S&amp;P 500 average ~10%/year. Good, but you're buying in after the growth has already been priced in by public markets.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell label-cell">Correlation to Your RE Income</div>
+          <div class="compare-cell vc-cell"><span class="pill pill-green">NONE</span><br>VC returns are driven by company growth, not interest rates or inventory. When your commission income dips, VC keeps working independently.</div>
+          <div class="compare-cell re-cell"><span class="pill pill-red">HIGH</span><br>More real estate = more exposure to the same forces already hitting your income. A market slowdown hits you twice.</div>
+          <div class="compare-cell st-cell"><span class="pill pill-gold">PARTIAL</span><br>Stocks correlate with economic cycles that also affect real estate. Not as direct, but they often fall together in downturns.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell label-cell">Time &amp; Active Management</div>
+          <div class="compare-cell vc-cell"><span class="pill pill-green">PASSIVE</span><br>Commit quarterly. EA handles all sourcing, diligence, and management. No tenants, no repairs, no calls at midnight.</div>
+          <div class="compare-cell re-cell"><span class="pill pill-red">HIGH</span><br>Acquisitions, financing, tenants, maintenance, vacancies — real estate demands ongoing time and attention even with a property manager.</div>
+          <div class="compare-cell st-cell"><span class="pill pill-green">LOW</span><br>Index funds are passive. Individual stock picking requires research. Either way, no physical management required.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell label-cell">True Diversification</div>
+          <div class="compare-cell vc-cell"><span class="pill pill-green">STRONG</span><br>40+ companies across multiple industries. A completely different asset class from real estate — genuine diversification to your wealth picture.</div>
+          <div class="compare-cell re-cell"><span class="pill pill-red">WEAK</span><br>More properties = more of the same risk. Concentrated in one asset class, one market cycle. You're already overweight RE.</div>
+          <div class="compare-cell st-cell"><span class="pill pill-gold">MODERATE</span><br>Diversified across sectors, but stocks move together in major downturns. Not a true hedge against RE or economic cycles.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell label-cell">Capital Required to Start</div>
+          <div class="compare-cell vc-cell"><span class="pill pill-green">LOW ENTRY</span><br>$10,000/quarter through Minerva. No down payments, no closing costs, no financing required. Capital goes straight to work.</div>
+          <div class="compare-cell re-cell"><span class="pill pill-red">HIGH</span><br>Down payments, closing costs, reserves — a single investment property typically requires $50K–$200K+ just to get started.</div>
+          <div class="compare-cell st-cell"><span class="pill pill-green">FLEXIBLE</span><br>Can start with any amount. The flexibility is real, though meaningful positions still require real capital.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell label-cell">Wealth-Building Horizon</div>
+          <div class="compare-cell vc-cell"><span class="pill pill-gold">LONG-TERM</span><br>5–10 year horizon for exits. Not money you need next year — but the potential upside over that window is unlike any other asset class.</div>
+          <div class="compare-cell re-cell"><span class="pill pill-gold">LONG-TERM</span><br>Real estate builds wealth over decades. Strong for long-term holders, but equity is illiquid and tied up per property.</div>
+          <div class="compare-cell st-cell"><span class="pill pill-gold">FLEXIBLE</span><br>Liquid — you can exit anytime. But most investors underperform by selling at the wrong moment.</div>
+        </div>
+      </div>
+
+      <div class="vc-callouts">
+        <div class="vc-callout">
+          <h4>You're already overweight real estate.</h4>
+          <p>Your income, your career, and likely your net worth are all tied to the real estate market. Every dollar you reinvest in property doubles down on the same risk. VC is <strong>the only asset class that moves independently of the world you already live in.</strong></p>
+        </div>
+        <div class="vc-callout">
+          <h4>Stocks give you diversification. VC gives you upside.</h4>
+          <p>Index funds smooth out volatility but cap your gains — you're buying in after markets have already priced the growth in. Early-stage VC lets you <strong>get in before the market catches up</strong>, when the return potential is highest.</p>
+        </div>
+        <div class="vc-callout">
+          <h4>The best time to diversify is before you need to.</h4>
+          <p>Most agents think about diversification after a slowdown — when it's too late. The Minerva Fund gives you a way to <strong>build a second engine now</strong>, while your real estate business is still generating the income to fund it.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 48px; text-align: center;">
+        <button class="btn-primary" onclick="showPage('apply')">Express My Interest →</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-ea">EVOLUTION ACCELERATOR</div>
+    <div class="footer-sub">Private Capital · Early-Stage Venture · Phoenix, AZ</div>
+    <div class="footer-url">evolutionaccelerator.co</div>
+    <p class="footer-legal">This page is for informational purposes only. Past performance is not indicative of future results. Investment in private funds involves substantial risk. Available to accredited investors only.</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: THE FUND
+══════════════════════════════════════ -->
+<div id="page-fund" class="page">
+  <div class="section">
+    <div class="section-inner">
+      <p class="eyebrow">ABOUT EVOLUTION ACCELERATOR</p>
+      <h2 class="section-h">This isn't a new fund. We've been building for years.</h2>
+
+      <div class="fund-two-col">
+        <div class="fund-text">
+          <p>Evolution Accelerator is a private capital firm based in Phoenix, AZ. We don't just write checks — we work alongside the founders we back, from early-stage idea to scalable business.</p>
+          <p>With <strong>40 active portfolio companies</strong> across multiple industries, our track record reflects something rare: a team that sources well, moves fast, and stays genuinely engaged with every company we invest in.</p>
+          <p>The Minerva Fund is our vehicle for <em>bringing more investors into that work</em> — people who believe capital should follow talent and vision, not just who you already know.</p>
+          <p><a href="https://www.evolutionaccelerator.co" target="_blank" style="color: var(--teal); font-family: Arial, sans-serif; font-size: 14px;">Visit evolutionaccelerator.co →</a></p>
+        </div>
+        <div class="fund-snapshot">
+          <div class="snapshot-label">FUND SNAPSHOT</div>
+          <div class="snap-row"><span class="snap-key">Deal size per company</span><span class="snap-val"><em>$25K – $150K</em></span></div>
+          <div class="snap-row"><span class="snap-key">Active portfolio</span><span class="snap-val"><em>40+</em> companies</span></div>
+          <div class="snap-row"><span class="snap-key">Structure</span><span class="snap-val">Blind pool · fast deployment</span></div>
+          <div class="snap-row"><span class="snap-key">Subscription start</span><span class="snap-val"><em>April 1, 2026</em></span></div>
+          <div class="snap-row"><span class="snap-key">Focus</span><span class="snap-val">Women &amp; minority founders</span></div>
+        </div>
+      </div>
+
+      <div class="mission-box">
+        <div class="mission-label">OUR MISSION</div>
+        <div class="mission-quote">"Capital should follow <em>talent and vision</em> — not just who you know."</div>
+        <div class="pillars">
+          <div class="pillar"><div class="pillar-dot"></div><p><strong>We back women-led companies</strong> — regionally and nationally — who are building real businesses and being systematically undercapitalized.</p></div>
+          <div class="pillar"><div class="pillar-dot"></div><p><strong>We back minority-led companies</strong> with strong fundamentals and founders who've already proven they can execute.</p></div>
+          <div class="pillar"><div class="pillar-dot"></div><p><strong>We move fast</strong> — the blind pool structure means we capture opportunities that committee-driven funds consistently miss.</p></div>
+          <div class="pillar"><div class="pillar-dot"></div><p><strong>We stay involved</strong> — EA Partners conduct in-person office visits and remain active with every portfolio company.</p></div>
+        </div>
+      </div>
+
+      <div class="portfolio-stats">
+        <div class="p-stat"><span class="ps-num">40+</span><span class="ps-lbl">Active portfolio companies</span></div>
+        <div class="p-stat"><span class="ps-num">$150K</span><span class="ps-lbl">Max per deal</span></div>
+        <div class="p-stat"><span class="ps-num">2</span><span class="ps-lbl">EA partners on the ground</span></div>
+      </div>
+
+      <div class="copper-line" style="margin-bottom: 48px;"></div>
+
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2 class="section-h" style="margin-bottom: 14px;">Four steps from curious to invested.</h2>
+      <p class="section-p">No complicated onboarding. No wall of jargon.</p>
+      <div class="steps-row">
+        <div class="step-card"><div class="step-n">1</div><h3>Express Interest</h3><p>Fill out the short form. Name, email, rough commitment. No obligation — just opens the conversation.</p></div>
+        <div class="step-card"><div class="step-n">2</div><h3>Talk With the Team</h3><p>We schedule a call, walk you through the fund, answer every question, and confirm it's the right fit.</p></div>
+        <div class="step-card"><div class="step-n">3</div><h3>Review the Docs</h3><p>Full subscription documents — fund structure, fees, terms. Take the time you need. No pressure.</p></div>
+        <div class="step-card"><div class="step-n">4</div><h3>Start Investing</h3><p>Commit quarterly from April 1, 2026. After your 4-quarter minimum, full flexibility to raise, lower, or pause.</p></div>
+      </div>
+
+      <div style="margin-top: 48px; text-align: center;">
+        <button class="btn-primary" onclick="showPage('apply')">Express My Interest →</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-ea">EVOLUTION ACCELERATOR</div>
+    <div class="footer-sub">Private Capital · Early-Stage Venture · Phoenix, AZ</div>
+    <div class="footer-url">evolutionaccelerator.co</div>
+    <p class="footer-legal">This page is for informational purposes only and does not constitute an offer to sell or solicitation to buy securities. Investment in private funds involves substantial risk. Available to accredited investors only.</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: TERMS
+══════════════════════════════════════ -->
+<div id="page-terms" class="page">
+  <div class="section">
+    <div class="section-inner">
+      <p class="eyebrow">FUND TERMS</p>
+      <h2 class="section-h">Transparent. No surprises.</h2>
+      <p class="section-p">Everything you need to know before you commit — laid out plainly.</p>
+      <div class="terms-grid">
+        <div class="term-card">
+          <div class="t-label">MINIMUM COMMIT</div>
+          <div class="t-val">$10,000 / qtr</div>
+          <div class="t-note">4-quarter minimum to start. After that, raise, lower, or stop each quarter — your choice.</div>
+        </div>
+        <div class="term-card">
+          <div class="t-label">LOCK-IN AFTER MIN</div>
+          <div class="t-val">None</div>
+          <div class="t-note">After your first four quarters, complete flexibility. No lock-in period.</div>
+        </div>
+        <div class="term-card">
+          <div class="t-label">MANAGEMENT FEE</div>
+          <div class="t-val">2% / year</div>
+          <div class="t-note">Years 1–10, taken quarterly over the first 4 years of your participation.</div>
+        </div>
+        <div class="term-card">
+          <div class="t-label">CARRIED INTEREST</div>
+          <div class="t-val">20%</div>
+          <div class="t-note">Fund-wide, not per-deal. We only earn carry when the fund performs for investors.</div>
+        </div>
+        <div class="term-card">
+          <div class="t-label">ADMIN FEE</div>
+          <div class="t-val">$2,500 + 0.2%</div>
+          <div class="t-note">One-time admin fee of $2,500 plus 0.2% of contributed capital.</div>
+        </div>
+        <div class="term-card">
+          <div class="t-label">DEAL SIZE</div>
+          <div class="t-val">$25K – $150K</div>
+          <div class="t-note">Per company, deployed across multiple companies and industries.</div>
+        </div>
+      </div>
+      <div class="fee-banner">
+        <strong>Fund Lead Status — 90% fee waiver:</strong> Investors committing $10K/quarter are designated Fund Leads and receive a 90% waiver on management fees. Current Fund Leads: Alexander Chompff, Rachel Zillner, Anne Descalzo, and Amy Wister.
+      </div>
+      <div style="margin-top: 48px; text-align: center;">
+        <button class="btn-primary" onclick="showPage('apply')">Express My Interest →</button>
+        <button class="btn-ghost" onclick="showPage('faq')" style="margin-left: 14px;">Read the FAQ</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-ea">EVOLUTION ACCELERATOR</div>
+    <div class="footer-sub">Private Capital · Early-Stage Venture · Phoenix, AZ</div>
+    <div class="footer-url">evolutionaccelerator.co</div>
+    <p class="footer-legal">This page is for informational purposes only. Terms are subject to change. Please review all official fund documents before investing. Available to accredited investors only. Consult your financial advisor.</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: FAQ
+══════════════════════════════════════ -->
+<div id="page-faq" class="page">
+  <div class="section">
+    <div class="section-inner">
+      <p class="eyebrow teal">QUESTIONS &amp; ANSWERS</p>
+      <h2 class="section-h">Answers before you ask.</h2>
+      <p class="section-p">The most common questions from real estate professionals considering the Minerva Fund for the first time.</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Do I need to be an accredited investor? <span class="faq-arrow">▾</span></div>
+          <div class="faq-a">Yes. The Minerva Fund is available to accredited investors only. Accreditation generally requires income over $200K individually (or $300K with a spouse) for the past two years, or a net worth over $1 million excluding your primary residence. We confirm your status during the onboarding call — it's a standard part of the process.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">I've never invested in a venture fund. Is this still for me? <span class="faq-arrow">▾</span></div>
+          <div class="faq-a">Many of our investors came in without a VC background. The blind pool structure is designed for exactly that — you commit quarterly and the Evolution Accelerator team handles all sourcing, diligence, and deployment. You don't evaluate companies or attend pitch nights. You just stay the course.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Why does VC make sense alongside a real estate career? <span class="faq-arrow">▾</span></div>
+          <div class="faq-a">Real estate income is powerful but volatile — it moves with market cycles, interest rates, and inventory. Venture capital is almost entirely uncorrelated with those factors. A quarterly investment in the Minerva Fund builds a wealth engine that doesn't depend on your next closing. It's not a replacement for your real estate business — it's a complement to it.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What happens to my capital after I commit? <span class="faq-arrow">▾</span></div>
+          <div class="faq-a">Your committed capital is deployed by Evolution Accelerator into vetted early-stage companies as deals come through the pipeline. Each company receives $25,000–$150,000. EA Partners conduct in-person office visits and maintain active involvement with every portfolio company. You'll receive fund updates and reporting on a regular basis.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What happens after the 4-quarter minimum? <span class="faq-arrow">▾</span></div>
+          <div class="faq-a">After your initial four quarters, you have complete flexibility. You can increase, decrease, or pause your quarterly commitment with no lock-in. You decide each quarter whether and how much to deploy.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">When will I see returns? <span class="faq-arrow">▾</span></div>
+          <div class="faq-a">Venture capital is a long-horizon asset class. Exits typically happen through acquisitions or public offerings over a 5–10 year window. This is wealth-building capital — not money you need liquid next year. The goal is meaningful returns over time, compounding alongside the income you're already generating in real estate.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Who is Evolution Accelerator and why should I trust them with my capital? <span class="faq-arrow">▾</span></div>
+          <div class="faq-a">Evolution Accelerator is a Phoenix-based private capital firm with 40 active portfolio companies across multiple industries. EA Partners Hannah Savage and Coleman Zaimes conduct in-person office visits with portfolio companies and maintain active involvement throughout. This isn't a fund that deploys and disappears — we stay in it with the founders we back.</div>
+        </div>
+      </div>
+      <div style="margin-top: 48px; text-align: center;">
+        <button class="btn-primary" onclick="showPage('apply')">I'm Ready — Express My Interest →</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-ea">EVOLUTION ACCELERATOR</div>
+    <div class="footer-sub">Private Capital · Early-Stage Venture · Phoenix, AZ</div>
+    <div class="footer-url">evolutionaccelerator.co</div>
+    <p class="footer-legal">This page is for informational purposes only and does not constitute an offer to sell or solicitation to buy securities. Available to accredited investors only. Please consult your financial advisor.</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: APPLY
+══════════════════════════════════════ -->
+<div id="page-apply" class="page">
+  <div class="section" style="background: radial-gradient(ellipse at 60% 30%, #000D0F 0%, #000 60%);">
+    <div class="section-inner">
+      <div class="apply-wrap">
+        <div class="apply-left">
+          <p class="eyebrow">GET STARTED</p>
+          <h2 class="section-h">Let's have a conversation.</h2>
+          <p>Fill out the short form and someone from the Evolution Accelerator team will reach out within one business day to schedule a call.</p>
+          <p><strong>No obligation. No pressure.</strong> We want to make sure this is genuinely right for you before you commit a single dollar.</p>
+          <p>Subscriptions open April 1, 2026. Participation is limited and allocated in the order confirmations are received.</p>
+          <div class="urgency-badge">✦ Subscriptions open April 1, 2026</div>
+        </div>
+        <div class="form-box">
+          <h3>Express My Interest</h3>
+          <p class="fsub">60 seconds. No commitment required.</p>
+          <form id="interestForm" action="https://formspree.io/f/mvzvqdkj" method="POST">
+            <div class="field">
+              <label>FULL NAME *</label>
+              <input type="text" name="name" placeholder="Jane Smith" required>
+            </div>
+            <div class="field">
+              <label>EMAIL ADDRESS *</label>
+              <input type="email" name="email" placeholder="jane@brokerage.com" required>
+            </div>
+            <div class="field">
+              <label>PHONE (OPTIONAL)</label>
+              <input type="tel" name="phone" placeholder="(555) 000-0000">
+            </div>
+            <div class="field">
+              <label>BROKERAGE OR COMPANY</label>
+              <input type="text" name="company" placeholder="Coldwell Banker, Keller Williams, Independent...">
+            </div>
+            <div class="field">
+              <label>QUARTERLY AMOUNT YOU'RE CONSIDERING</label>
+              <select name="commitment">
+                <option value="" disabled selected>Select a range</option>
+                <option value="10000">$10,000 / quarter (minimum)</option>
+                <option value="25000">$25,000 / quarter</option>
+                <option value="50000">$50,000 / quarter</option>
+                <option value="100000">$100,000+ / quarter</option>
+                <option value="unsure">Not sure yet — want to learn more</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>QUESTIONS OR CONTEXT (OPTIONAL)</label>
+              <textarea name="message" placeholder="Anything you'd like us to know before the call..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit My Interest →</button>
+            <p class="form-note">Your information is strictly confidential and will only be used to contact you about the Minerva Fund.</p>
+          </form>
+          <div id="success-msg">✓ We've received your interest. Expect a call or email from the Evolution Accelerator team within one business day.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-ea">EVOLUTION ACCELERATOR</div>
+    <div class="footer-sub">Private Capital · Early-Stage Venture · Phoenix, AZ</div>
+    <div class="footer-url">evolutionaccelerator.co</div>
+    <div class="footer-links">
+      <a onclick="showPage('fund')">About EA</a>
+      <a onclick="showPage('terms')">Fund Terms</a>
+      <a onclick="showPage('faq')">FAQ</a>
+      <a href="mailto:marketing@evolutionaccelerator.co">Contact</a>
+    </div>
+    <p class="footer-legal">This page is for informational purposes only and does not constitute an offer to sell or solicitation to buy securities. Investment in private funds involves substantial risk, including possible loss of the entire investment. Available to accredited investors only. Please consult your financial advisor before investing. Evolution Accelerator · marketing@evolutionaccelerator.co</p>
+  </footer>
+</div>
+
+<script>
+function showPage(id) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target
+  document.getElementById('page-' + id).classList.add('active');
+  // Update nav tabs
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const map = { home:'Home', why:'Why Agents', whyvc:'Why VC', fund:'The Fund', terms:'Terms', faq:'FAQ' };
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    if (t.textContent.trim() === (map[id] || '')) t.classList.add('active');
+  });
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// Form submit → Formspree
+document.getElementById('interestForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const f = this;
+  const btn = f.querySelector('.submit-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://formspree.io/f/mvzvqdkj', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(f)
+    });
+    if (res.ok) {
+      f.style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    } else {
+      btn.textContent = 'Submit My Interest →';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again or email us directly at marketing@evolutionaccelerator.co');
+    }
+  } catch(err) {
+    btn.textContent = 'Submit My Interest →';
+    btn.disabled = false;
+    alert('Something went wrong. Please try again or email us directly at marketing@evolutionaccelerator.co');
+  }
+});
+</script>
+</body>
+</html>
